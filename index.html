@@ -426,5 +426,62 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 })();
 </script>
+<style>
+.teddy,.teddy-tag{display:none!important}
+.social{row-gap:150px;padding-top:150px}
+.social a{position:relative;overflow:visible;animation:btnFloat 3.4s ease-in-out infinite!important}
+.social a:nth-child(2){animation-delay:-.8s!important}
+.social a:nth-child(3){animation-delay:-1.6s!important}
+.social a:nth-child(4){animation-delay:-2.4s!important}
+@keyframes btnFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.bln{position:absolute;left:50%;bottom:100%;width:60px;margin-left:-30px;margin-bottom:-2px;transform-origin:50% 100%;animation:blnSway 3.6s ease-in-out infinite;pointer-events:auto}
+.bln svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
+.social a:nth-child(2) .bln{animation-delay:-.9s}
+.social a:nth-child(3) .bln{animation-delay:-1.8s}
+.social a:nth-child(4) .bln{animation-delay:-2.7s}
+@keyframes blnSway{0%,100%{transform:rotate(-7deg) translateY(0)}50%{transform:rotate(7deg) translateY(-7px)}}
+@media(prefers-reduced-motion:reduce){.bln,.social a{animation:none!important}}
+</style>
+<style>
+.teddy,.teddy-tag{display:none!important}
+.social{row-gap:150px;padding-top:150px}
+.social a{position:relative;overflow:visible;animation:btnFloat 3.4s ease-in-out infinite!important}
+.social a:nth-child(2){animation-delay:-.8s!important}
+.social a:nth-child(3){animation-delay:-1.6s!important}
+.social a:nth-child(4){animation-delay:-2.4s!important}
+@keyframes btnFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.bln{position:absolute;left:50%;bottom:100%;width:60px;margin-left:-30px;margin-bottom:-2px;transform-origin:50% 100%;animation:blnSway 3.6s ease-in-out infinite;pointer-events:auto}
+.bln svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
+.social a:nth-child(2) .bln{animation-delay:-.9s}
+.social a:nth-child(3) .bln{animation-delay:-1.8s}
+.social a:nth-child(4) .bln{animation-delay:-2.7s}
+@keyframes blnSway{0%,100%{transform:rotate(-7deg) translateY(0)}50%{transform:rotate(7deg) translateY(-7px)}}
+@media(prefers-reduced-motion:reduce){.bln,.social a{animation:none!important}}
+</style>
+<script>
+// ===== Balloons on social buttons =====
+const BALLOON_TEXT = "click me";   // balloon par jo likhna hai wo yahan badlo
+window.addEventListener("load", function () {
+  document.querySelectorAll(".teddy,.teddy-tag").forEach(function (e) { e.remove(); });
+  const colors = [["#ff7a8a","#e0334d"],["#ffd84d","#f0a500"],["#6fe0a0","#1fa968"],["#7fb4ff","#2f6fe0"]];
+  document.querySelectorAll(".social a").forEach(function (a, i) {
+    const c = colors[i % colors.length], id = "bg" + i, lines = BALLOON_TEXT.split(" ");
+    const s = document.createElement("span");
+    s.className = "bln";
+    s.innerHTML =
+      '<svg viewBox="0 0 70 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
+      + '<defs><radialGradient id="' + id + '" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="' + c[0] + '"/><stop offset="1" stop-color="' + c[1] + '"/></radialGradient></defs>'
+      + '<path d="M35 80 Q27 100 35 118 T35 150" stroke="#e9eefc" stroke-width="1.4" fill="none" stroke-linecap="round"/>'
+      + '<path d="M35 73 L29 83 L41 83 Z" fill="' + c[1] + '"/>'
+      + '<ellipse cx="35" cy="38" rx="31" ry="37" fill="url(#' + id + ')"/>'
+      + '<ellipse cx="22" cy="22" rx="6" ry="9" fill="#fff" opacity=".45" transform="rotate(-25 22 22)"/>'
+      + '<text x="35" y="' + (lines.length > 1 ? 34 : 43) + '" text-anchor="middle" font-family="Plus Jakarta Sans,Arial,sans-serif" font-size="15" font-weight="800" fill="#fff" stroke="rgba(0,0,0,.25)" stroke-width=".4">'
+      + lines.map(function (w, k) { return '<tspan x="35" dy="' + (k ? 16 : 0) + '">' + w + '</tspan>'; }).join("")
+      + '</text>'
+      + '</svg>';
+    a.appendChild(s);
+  });
+});
+</script>
 </body>
 </html>
