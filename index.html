@@ -322,7 +322,7 @@ form.addEventListener("submit", async e => {
       body: JSON.stringify({name:$("name").value.trim(), contact:$("contactinfo").value.trim(), message:$("msg").value.trim(), _subject:"New message from your website"})
     });
     if (!r.ok) throw new Error(r.status);
-    st.className = "ok"; st.textContent = "Message sent. I will reply soon.";
+    st.className = "ok"; st.textContent = "Message sent. Shahban will reply soon.";
     form.reset();
   } catch (err) {
     st.className = "err"; st.textContent = "Message not sent. Please use WhatsApp or call 7003 683 963.";
