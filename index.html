@@ -491,5 +491,57 @@ window.addEventListener("load", function () {
 .legal a{color:#4d8dff!important}
 .legal a:hover{color:#8fb8ff!important}
 </style>
+<style>
+.dash-ring{position:absolute;inset:-30px;z-index:1;pointer-events:none;animation:dashSpin 16s linear infinite}
+.dash-ring svg{display:block;width:100%;height:100%;overflow:visible}
+@keyframes dashSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.dash-ring{animation:none!important}}
+</style>
+<style>
+/* badi photo ki ring */
+.dash-ring{position:absolute;inset:-30px;z-index:1;pointer-events:none;animation:dashSpin 16s linear infinite}
+.dash-ring svg{display:block;width:100%;height:100%;overflow:visible}
+/* side wali chhoti photo ki ring */
+.mini-ring{position:fixed;top:75px;right:9px;width:142px;height:142px;z-index:39;pointer-events:none;opacity:0;transition:opacity .35s}
+.mini-ring.show{opacity:1}
+.mini-ring div{width:100%;height:100%;animation:dashSpin 12s linear infinite}
+.mini-ring svg{display:block;width:100%;height:100%;overflow:visible}
+@media(max-width:760px){.mini-ring{top:67px;right:3px;width:110px;height:110px}}
+@keyframes dashSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.dash-ring,.mini-ring div{animation:none!important}}
+</style>
+<script>
+// ===== Photo ke kinare ghoomti hui dashed ring (badi photo + side wali photo) =====
+document.addEventListener("DOMContentLoaded", function () {
+  const DASH = "4 4";   // dash ki lambai aur khali jagah (chhota karna ho to "3 4")
+
+  // 1) badi photo
+  const wrap = document.querySelector(".photo-wrap");
+  if (wrap) {
+    const d = document.createElement("div");
+    d.className = "dash-ring";
+    d.innerHTML = '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
+      + '<circle cx="50" cy="50" r="49" fill="none" stroke="#2748e8" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="' + DASH + '"/></svg>';
+    wrap.appendChild(d);
+  }
+
+  // 2) side wali chhoti photo (scroll karne par)
+  const r = document.createElement("div");
+  r.className = "mini-ring";
+  r.innerHTML = '<div><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
+    + '<circle cx="50" cy="50" r="49" fill="none" stroke="#2748e8" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="' + DASH + '"/></svg></div>';
+  document.body.appendChild(r);
+  function sync() { r.classList.toggle("show", scrollY > innerHeight * 0.55); }
+  addEventListener("scroll", sync, { passive: true });
+  sync();
+});
+</script>
+<style>
+/* side wali photo (aur uski ring) ka halka upar neeche wave */
+@keyframes miniWave{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.mini,.mini-ring{animation:miniWave 3s ease-in-out infinite}
+.mini.show{animation:miniWave 3s ease-in-out infinite,mp 2.6s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.mini,.mini.show,.mini-ring{animation:none!important}}
+</style>
 </body>
 </html>
